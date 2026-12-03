@@ -8,6 +8,8 @@ using UnityEngine.InputSystem;
 public class WeatherManager : MonoBehaviour, WeatherEvents
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
+    public static WeatherManager Instance;
+
     private GameObject moveableObject;
     private bool playWindLeftBool = false;
     private bool playWindRightBool = false;
@@ -25,6 +27,19 @@ public class WeatherManager : MonoBehaviour, WeatherEvents
     [SerializeField] private int timeBetweenWeatherEvent = 2;
 
     private int randomNumber = 0;
+
+    private void Awake() //used for singleton pattern, activates on object loading in
+    {
+     if(Instance == null)
+        {
+            Instance = this;
+        }
+        else
+        {
+            Destroy(gameObject); //destroys duplicate weather managers if they exist
+        }
+
+    }
 
 
     void Start()

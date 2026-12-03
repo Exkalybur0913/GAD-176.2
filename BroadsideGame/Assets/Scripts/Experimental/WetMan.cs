@@ -15,13 +15,19 @@ public class WetMan : WeMan
 
       
     }
-    void eventTriggered()
-    {
-
-    }
     // Update is called once per frame
     void Update()
     {
         
+    }
+
+    public override void eventTriggered()
+    {
+        throw new System.NotImplementedException();
+    }
+
+    protected override void triggerWeatherEvent(string weatherEventName)
+    {
+        throw new System.NotImplementedException();
     }
 }
