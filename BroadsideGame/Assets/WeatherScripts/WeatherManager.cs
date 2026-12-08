@@ -1,6 +1,7 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Events;
 /// <summary>
 /// RESPONSIBLE FOR WEATHER BEHAVIOUR, TO MAKE AN OBJECT INTERACT WITH IT NAME IT "Moveable" AND GIVE IT A RIGIDBODY
 /// </summary>
@@ -9,6 +10,7 @@ public class WeatherManager : MonoBehaviour, WeatherEvents
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     public static WeatherManager Instance;
+    public UnityEvent weatherChange; //event that can be subscribed to by other scripts to know when weather changes
 
     private GameObject moveableObject;
     private bool playWindLeftBool = false;
@@ -102,14 +104,17 @@ public class WeatherManager : MonoBehaviour, WeatherEvents
         if (playRainBool == true) //runs intended behaviour of rain per frame
         {
             PlayRain();
+            weatherChange.Invoke(); //invokes the weather change event so other scripts can subscribe to it and know when weather changes
         }
         if (playWindLeftBool == true) //runs intended behaviour of wind Left per frame
         {
             PlayWindLeft();
+            weatherChange.Invoke(); //invokes the weather change event so other scripts can subscribe to it and know when weather changes
         }
         if (playWindRightBool == true) //runs intended behaviour of wind Right per frame
         {
             PlayWindRight();
+            weatherChange.Invoke(); //invokes the weather change event so other scripts can subscribe to it and know when weather changes
         }
         //THERE ARE NO CLEAR SKIES PER FRAME BEHAVIOUR SO NO IF STATEMENT FOR IT
         #endregion
