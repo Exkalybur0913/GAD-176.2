@@ -231,6 +231,16 @@ public class WeatherManager : MonoBehaviour, WeatherEvents
         Debug.Log("clear skies"); //debug only calls once as it is not per frame behaviour so don't worry about disabiling this log
     }
 
+    private void playAstroids()
+    {
+        //put future behaviour of astroids in here
+    }
+
+    private void playNebula()
+    {
+        //put future behaviour of nebula in here
+    }
+
 
 
     //below are the GETTER methods to access from outside the script the current state of each weather event
