@@ -11,6 +11,10 @@ public class WeatherManager : MonoBehaviour, WeatherEvents
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     public static WeatherManager Instance;
     public UnityEvent weatherChange; //event that can be subscribed to by other scripts to know when weather changes
+    public UnityEvent affectEnergy;
+    public UnityEvent affectStamina;
+    public UnityEvent affectHealth;
+    public UnityEvent affectHealthDOT;
 
     private GameObject moveableObject;
     private bool playWindLeftBool = false;
@@ -18,6 +22,8 @@ public class WeatherManager : MonoBehaviour, WeatherEvents
     private bool playRainBool = false;
     private bool clearSkiesBool = false;
     private bool fireOnce = false;
+
+    private bool playAstroids = false;
 
     //Particle block references
     [SerializeField] private ParticleSystem windParticlesLeft;
@@ -29,6 +35,10 @@ public class WeatherManager : MonoBehaviour, WeatherEvents
     [SerializeField] private int timeBetweenWeatherEvent = 2;
 
     private int randomNumber = 0;
+
+    //astroid ref
+    [SerializeField] private GameObject astroidRef;
+
 
     private void Awake() //used for singleton pattern, activates on object loading in
     {
@@ -55,6 +65,9 @@ public class WeatherManager : MonoBehaviour, WeatherEvents
         }
 
         WeatherChanceEngine(); //runs the chance engine at the beggining of the game 
+
+
+       
     }
 
     // Update is called once per frame
@@ -105,17 +118,20 @@ public class WeatherManager : MonoBehaviour, WeatherEvents
         {
             PlayRain();
             weatherChange.Invoke(); //invokes the weather change event so other scripts can subscribe to it and know when weather changes
+            affectEnergy.Invoke();
         }
         if (playWindLeftBool == true) //runs intended behaviour of wind Left per frame
         {
             PlayWindLeft();
             weatherChange.Invoke(); //invokes the weather change event so other scripts can subscribe to it and know when weather changes
         }
-        if (playWindRightBool == true) //runs intended behaviour of wind Right per frame
+        if (playAstroids == true && fireOnce == true) //runs intended behaviour of wind Right per frame
         {
-            PlayWindRight();
             weatherChange.Invoke(); //invokes the weather change event so other scripts can subscribe to it and know when weather changes
+            WeatherAstroids(); //makes one astroid and changes fireOnce to false to prevent more from being made
         }
+
+
         //THERE ARE NO CLEAR SKIES PER FRAME BEHAVIOUR SO NO IF STATEMENT FOR IT
         #endregion
 
@@ -151,7 +167,7 @@ public class WeatherManager : MonoBehaviour, WeatherEvents
         }
         else if(randomNumber < 5) //if random is less than 5 (only happens if number is 4 or 3)
         {
-            playWindRightBool = true;
+            playAstroids = true;
             fireOnce = true; //calls fire once for particles so it can fire once
             Debug.Log(randomNumber);
 
@@ -166,7 +182,7 @@ public class WeatherManager : MonoBehaviour, WeatherEvents
         //clears all current weather events
         #region weather event clear
         playWindLeftBool = false;
-        playWindRightBool = false;
+        playAstroids = false;
         playRainBool = false;
         if (windParticlesLeft != null && windParticlesLeft != null && rainParticles != null) //collective nullcheck just to make sure everything is assigned
         {
@@ -228,17 +244,34 @@ public class WeatherManager : MonoBehaviour, WeatherEvents
         playWindLeftBool = false;
         playWindRightBool = false;
         playRainBool = false;
+        playAstroids = false;
         Debug.Log("clear skies"); //debug only calls once as it is not per frame behaviour so don't worry about disabiling this log
     }
 
-    private void playAstroids()
+
+
+
+    private void WeatherAstroids()
     {
-        //put future behaviour of astroids in here
+       summonAstroid(); //calls the astroid summon method at the start of the game
+        fireOnce = false;
     }
 
     private void playNebula()
     {
         //put future behaviour of nebula in here
+    }
+
+
+
+    //Astroid Behaviour
+    private void summonAstroid()
+    {
+        if (astroidRef != null)
+        {
+            GameObject astroidClone = Instantiate(astroidRef, transform.position, Quaternion.identity);
+            Debug.Log("Astroid did something");
+        }
     }
 
 
