@@ -9,17 +9,17 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 138ae52930ca2b145a8facb40721dae2, type: 3}
-  m_Name: KineticRounds
-  m_EditorClassIdentifier: 
-  weaponName: Macro Cannon
+  m_Script: {fileID: 11500000, guid: f397dea34c7250047ad68aaf1bef0529, type: 3}
+  m_Name: MacCannonRound
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponsSystem
+  weaponName: 
   weaponType: 0
   kineticCannonPrefab: {fileID: 0}
   infernoCannonPrefab: {fileID: 0}
   DoTDuration: 0
   DoTValue: 0
-  roundSpeed: 25
-  spread: 20
-  roundCount: 2
-  pointDamage: 15
+  roundSpeed: 0
+  spread: 0
+  roundCount: 0
+  pointDamage: 0
   doTEnabled: 0

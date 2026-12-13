@@ -7,14 +7,15 @@ public class EnemyFire : MonoBehaviour
     [SerializeField] GameObject missileObject;
 
     float timer;
-    float reloadPeriod;
+    [SerializeField] float reloadPeriod;
     bool playerFound;
     int detectionRange = 100;
-    Vector3 weaponSpawnPosition;
+    [SerializeField] Transform weaponSpawnPosition;
     void Start()
     {
         timer = 10;
         playerFound = false;
+        
     }
 
     private void Update()
@@ -44,9 +45,10 @@ public class EnemyFire : MonoBehaviour
     }
     void FireWeapon(GameObject weapon)
     {
-        if (playerFound && timer <= reloadPeriod)
+        if (playerFound && timer >= reloadPeriod)
         {
-            Instantiate(weapon, weaponSpawnPosition, Quaternion.identity);
+            Instantiate(weapon, weaponSpawnPosition.position, Quaternion.identity);
+            timer = 0;
         }
     }
 }

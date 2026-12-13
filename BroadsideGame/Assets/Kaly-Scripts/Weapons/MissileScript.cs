@@ -3,7 +3,7 @@ using UnityEngine;
 public class MissileScript : MonoBehaviour
 {
     GameObject player;
-    float flightSpeed = 10f;
+    float flightSpeed = 1f;
     void Start()
     {
         player = GameObject.FindWithTag("Player");

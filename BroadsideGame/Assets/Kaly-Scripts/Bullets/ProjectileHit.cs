@@ -4,6 +4,9 @@ public class ProjectileHit : MonoBehaviour
 {
     [SerializeField] WeaponsSystem WeaponSystem;
     [SerializeField] ParticleSystem hitFX;
+    int maxRange = 30;
+
+    float rangeTimer;
     private void OnTriggerEnter(Collider other)
     {
         Debug.Log($"{other.name}");
@@ -30,5 +33,19 @@ public class ProjectileHit : MonoBehaviour
             Debug.Log("Entity has no collider, or is undamageable");
         }
         Destroy(gameObject);
+    }
+
+    private void Start()
+    {
+        rangeTimer = 0;
+    }
+
+    private void Update()
+    {
+        rangeTimer += Time.deltaTime;
+        if (rangeTimer >= maxRange)
+        {
+            Destroy(gameObject);
+        }
     }
 }
