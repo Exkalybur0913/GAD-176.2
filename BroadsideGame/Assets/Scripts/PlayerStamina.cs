@@ -1,8 +1,8 @@
 using UnityEngine;
-
+using UnityEngine.UI;
 public class PlayerStamina : MonoBehaviour
 {
-    //public Slider playerStamina; FOR STAMINA UI OF THE PLAYER
+    public Slider playerStamina; //FOR STAMINA UI OF THE PLAYER
 
     private int maxStamina = 100;
     private int currentStamina;
@@ -19,9 +19,10 @@ public class PlayerStamina : MonoBehaviour
     void Start()
     {
         currentStamina = maxStamina;
-        //playerStamina.maxValue = maxStamina;
-        //playerStamina.value = maxStamina;
+        playerStamina.maxValue = maxStamina;
+        playerStamina.value = maxStamina;
         
+        //RegenStamina();
     }
 
     public void UseStamina(int amount)
@@ -40,7 +41,7 @@ public class PlayerStamina : MonoBehaviour
     }
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     /*
-    void RegenStam()
+    public void RegenStamina()
     {
         float staminaPerSec = 10
         float staminaRate = 1

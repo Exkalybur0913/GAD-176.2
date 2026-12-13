@@ -1,8 +1,8 @@
 using UnityEngine;
-
+using UnityEngine.UI;
 public class PlayerEnergy : MonoBehaviour
 {
-    //public Slider playerEnergy; FOR PLAYER ENERGY UI
+    public Slider playerEnergy; //FOR PLAYER ENERGY UI
 
     private int maxEnergy = 100;
     private int currentEnergy;
@@ -17,8 +17,8 @@ public class PlayerEnergy : MonoBehaviour
     void Start()
     {
         currentEnergy = maxEnergy;
-        //playerEnergy.maxValue = maxEnergy;
-        //playerEnergy.value = maxEnergy;
+        playerEnergy.maxValue = maxEnergy;
+        playerEnergy.value = maxEnergy;
     }
 
     public void UseEnergy(int amount)
@@ -26,7 +26,7 @@ public class PlayerEnergy : MonoBehaviour
         if (currentEnergy - amount >= 0)
         {
             currentEnergy -= amount;
-            //playerEnergy.value = currentEnergy;
+            playerEnergy.value = currentEnergy;
         }
         else
         {
