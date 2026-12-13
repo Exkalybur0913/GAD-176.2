@@ -1,11 +1,13 @@
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.InputSystem;
+using System.Collections;
 public class PlayerStamina : MonoBehaviour
 {
     public Slider playerStamina; //FOR STAMINA UI OF THE PLAYER
 
     private int maxStamina = 100;
-    private int currentStamina;
+    [SerializeField] private int currentStamina;
     private float regenerateStamina = 1f;
     private float regenerationTimer;
 
@@ -22,7 +24,7 @@ public class PlayerStamina : MonoBehaviour
         playerStamina.maxValue = maxStamina;
         playerStamina.value = maxStamina;
         
-        //RegenStamina();
+        RegenStamina();
     }
 
     public void UseStamina(int amount)
@@ -30,7 +32,7 @@ public class PlayerStamina : MonoBehaviour
         if (currentStamina - amount >= 0)
         {
             currentStamina -= amount;
-            //playerStamina.value = currentStamina;
+            playerStamina.value = currentStamina;
         }
         else
         {
@@ -40,17 +42,18 @@ public class PlayerStamina : MonoBehaviour
 
     }
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    /*
-    public void RegenStamina()
+    
+    //Stamina regeneration for the player
+    IEnumerator RegenStamina()
     {
-        float staminaPerSec = 10
-        float staminaRate = 1
+        int staminaPerSec = 1;
+        float staminaRate = 1;
         while (currentStamina<maxStamina)
         {
-            currentStamina += staminaPerSec
-                Debug.Log($"Player regened {staminaPerSec} stamina this second")
+            currentStamina += staminaPerSec;
+                Debug.Log($"Player regened {staminaPerSec} stamina this second");
 
-            if (currentStamina > = maxStamina)
+            if (currentStamina >= maxStamina)
             {
                 currentStamina = maxStamina;
                 yield break;
@@ -59,7 +62,7 @@ public class PlayerStamina : MonoBehaviour
 yield return new WaitForSeconds(staminaRate);
         }
     }
-    */
+    
     // Update is called once per frame
     void Update()
     {
