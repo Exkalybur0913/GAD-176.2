@@ -1,5 +1,10 @@
 fileFormatVersion: 2
+<<<<<<<< HEAD:BroadsideGame/Assets/Scenes/WeatherScene.unity.meta
 guid: dedab780a89d4aa46a9f81a936ecf3c5
+========
+guid: 29f44143523501d48ab4a6fa5d975b9e
+folderAsset: yes
+>>>>>>>> Player-Energy-and-Weapon-Spawner:BroadsideGame/Assets/EnemyAI.meta
 DefaultImporter:
   externalObjects: {}
   userData: 

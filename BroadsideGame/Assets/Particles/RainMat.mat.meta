@@ -1,8 +1,14 @@
 fileFormatVersion: 2
+<<<<<<<< HEAD:BroadsideGame/Assets/Particles/RainMat.mat.meta
 guid: efc45e0191202204082648c43a5d290a
 NativeFormatImporter:
   externalObjects: {}
   mainObjectFileID: 2100000
+========
+guid: 466cb071af025f9419cde46051079786
+PrefabImporter:
+  externalObjects: {}
+>>>>>>>> Player-Energy-and-Weapon-Spawner:BroadsideGame/Assets/Models/MissilePrefab.prefab.meta
   userData: 
   assetBundleName: 
   assetBundleVariant: 

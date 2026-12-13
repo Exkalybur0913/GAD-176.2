@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+<<<<<<<< HEAD:BroadsideGame/Assets/Particles/WindMat.mat.meta
+guid: 63b46e7aaa7086c429b393a2b11a14fc
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 2100000
+========
+guid: 95ab2b06829becc4ca4c536ce32d5d54
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 11400000
+>>>>>>>> Player-Energy-and-Weapon-Spawner:BroadsideGame/Assets/Particles/MacCannonRound.asset.meta
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
