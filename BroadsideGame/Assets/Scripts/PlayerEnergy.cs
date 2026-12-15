@@ -5,7 +5,7 @@ public class PlayerEnergy : MonoBehaviour
     public Slider playerEnergy; //FOR PLAYER ENERGY UI
 
     private int maxEnergy = 100;
-    private int currentEnergy;
+    public int currentEnergy;
 
     public static PlayerEnergy instance;
 
