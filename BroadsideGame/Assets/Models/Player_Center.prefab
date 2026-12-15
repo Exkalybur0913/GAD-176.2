@@ -744,7 +744,7 @@ GameObject:
   - component: {fileID: 4235508335755562728}
   - component: {fileID: 5942899321704745859}
   - component: {fileID: 2288053119681032029}
-  - component: {fileID: 1615594919330286338}
+  - component: {fileID: 5395859038637049976}
   - component: {fileID: 8245650179699733351}
   m_Layer: 0
   m_Name: Player_Center
@@ -927,7 +927,7 @@ MonoBehaviour:
   sideFire: {fileID: 0}
   infernoRound: {fileID: 0}
   macCannonRound: {fileID: 578097734517017929, guid: ef98525679ea72f42b755164ec4be62a, type: 3}
-  playerEnergy: {fileID: 1615594919330286338}
+  playerEnergy: {fileID: 0}
   shieldEnergyCostPerKeyPress: 10
   ShieldRegenPerKeypress: 10
   deathExplosion: {fileID: 0}
@@ -947,9 +947,9 @@ MonoBehaviour:
   reloadPeriod: 5
   firingPort: {fileID: 5332683095349761385}
   macCannonRound: {fileID: 578097734517017929, guid: ef98525679ea72f42b755164ec4be62a, type: 3}
-  playerEnergy: {fileID: 1615594919330286338}
+  playerEnergy: {fileID: 0}
   energyConsumptionPershot: 0
---- !u!114 &1615594919330286338
+--- !u!114 &5395859038637049976
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

@@ -355,39 +355,23 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2288053119681032029, guid: fb6c4d6cef4125144b145d853a493ec8, type: 3}
+      propertyPath: playerEnergy
+      value: 
+      objectReference: {fileID: 0}
     - target: {fileID: 5942899321704745859, guid: fb6c4d6cef4125144b145d853a493ec8, type: 3}
       propertyPath: playerEnergy
       value: 
-      objectReference: {fileID: 8079546269099757419}
-    - target: {fileID: 5942899321704745859, guid: fb6c4d6cef4125144b145d853a493ec8, type: 3}
-      propertyPath: ShieldRegenPerKeypress
-      value: 10
-      objectReference: {fileID: 0}
-    - target: {fileID: 5942899321704745859, guid: fb6c4d6cef4125144b145d853a493ec8, type: 3}
-      propertyPath: shieldEnergyCostPerKeyPress
-      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 8062802449663621662, guid: fb6c4d6cef4125144b145d853a493ec8, type: 3}
       propertyPath: m_Name
       value: Player_Center
       objectReference: {fileID: 0}
-    m_RemovedComponents:
-    - {fileID: 8690021911984699469, guid: fb6c4d6cef4125144b145d853a493ec8, type: 3}
+    m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: fb6c4d6cef4125144b145d853a493ec8, type: 3}
---- !u!114 &8079546269099757419 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 1615594919330286338, guid: fb6c4d6cef4125144b145d853a493ec8, type: 3}
-  m_PrefabInstance: {fileID: 8079546269099757410}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 23e8c07e4f9b06b41a24e2c371ee549e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerEnergy
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
