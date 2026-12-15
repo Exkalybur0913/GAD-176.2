@@ -20,7 +20,12 @@ public class HealthScript : MonoBehaviour, IKillable
     [SerializeField] GameObject infernoRound;
     [SerializeField] GameObject macCannonRound;
     bool debugEnabled;
-    private Energy energyStamina;
+    [SerializeField] Energy playerEnergy;
+
+
+    [SerializeField] private int shieldEnergyCostPerKeyPress;
+    [SerializeField]private int ShieldRegenPerKeypress;
+    
     
 
     private float armorType;
@@ -38,6 +43,12 @@ public class HealthScript : MonoBehaviour, IKillable
         InitialiseHealth();
 
         debugEnabled = false;
+
+
+        if (playerEnergy == null)
+        {
+            Debug.Log("Sum missing bro");
+        }
     }
 
     protected virtual void InitialiseHealth()
@@ -45,7 +56,6 @@ public class HealthScript : MonoBehaviour, IKillable
         integrity = maxIntegrity;
         shields = maxShields;
         armorType = mediumArmor;
-        energyStamina = GetComponent<Energy>();
     }
     
     public void CalculatePointDamage(Transform damageSourceDirection, float baseDamage)
@@ -164,27 +174,6 @@ public class HealthScript : MonoBehaviour, IKillable
 
         Debug.Log("DoT ended.");
     }
-
-    IEnumerator ShieldRecharge (float rechargeAmount, float energyDrain)
-    {
-        if (energyStamina.energy <= 0)
-        {
-            yield break;
-        }
-
-        else
-        {
-            shields += rechargeAmount * Time.deltaTime;
-            energyStamina.energy -= energyDrain;
-        }
-    
-        if (shields >= maxShields)
-        {
-            shields = maxShields;
-            yield break;
-        }
-        yield return new WaitForSeconds(0.5f);
-    }
     public void Die()
     {
         if (dead) return;
@@ -195,56 +184,27 @@ public class HealthScript : MonoBehaviour, IKillable
         Destroy(gameObject);
     }
 
-
-    //This is a debug method to be turned into a comment or disabled when game is in build mode
-    void DebugDamageFire()
+    void ShieldRecharge(int regenAmount, int energyCost)
     {
-        if (debugEnabled)
+        if (playerEnergy.energy >= energyCost)
         {
-            //fired at side
-            if (Keyboard.current.leftArrowKey.wasPressedThisFrame)
-            {
-                GameObject round = Instantiate(macCannonRound, sideFire.position, sideFire.rotation);
-
-                Vector3 direction = (transform.position - sideFire.position).normalized;
-
-                round.GetComponent<Rigidbody>().linearVelocity = direction * 3f;
-            }
-            //fired at front
-            if (Keyboard.current.upArrowKey.wasPressedThisFrame)
-            {
-                GameObject round = Instantiate(macCannonRound, frontFire.position, frontFire.rotation);
-
-                Vector3 direction = (transform.position - frontFire.position).normalized;
-
-                round.GetComponent<Rigidbody>().linearVelocity = direction * 3f;
-            }
-            //fired at rear
-            if (Keyboard.current.downArrowKey.wasPressedThisFrame)
-            {
-                GameObject round = Instantiate(macCannonRound, rearFire.position, rearFire.rotation);
-
-                Vector3 direction = (transform.position - rearFire.position).normalized;
-
-                round.GetComponent<Rigidbody>().linearVelocity = direction * 3f;
-            }
-            //inferno rounds/ Damage over time
-            if (Keyboard.current.rightArrowKey.wasPressedThisFrame)
-            {
-                GameObject round = Instantiate(infernoRound, sideFire.position, sideFire.rotation);
-
-                Vector3 direction = (transform.position - sideFire.position).normalized;
-
-                round.GetComponent<Rigidbody>().linearVelocity = direction * 3f;
-            }
+            shields += regenAmount;
+            playerEnergy.energy -= energyCost;
         }
-    }
+        else
+        {
+            if (debugEnabled)
+            {
+                Debug.Log($"EnergyDrained");
+            }       
+        }
+    }    
 
     void InputHandler()
     {
         if (Keyboard.current.qKey.isPressed)
         {
-            ShieldRecharge(shieldRechargeRate, energyDrainPerSecond);
+            ShieldRecharge(ShieldRegenPerKeypress, shieldEnergyCostPerKeyPress);
         }
 
         if (Keyboard.current.insertKey.isPressed)
@@ -255,7 +215,6 @@ public class HealthScript : MonoBehaviour, IKillable
     void Update()
     {
         InputHandler();
-        DebugDamageFire();
         if (shields<= 0)
         {
             shields = 0;
