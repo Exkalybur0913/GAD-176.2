@@ -44,7 +44,7 @@ GameObject:
   - component: {fileID: 7190405531190646351}
   - component: {fileID: 5480837009944149639}
   - component: {fileID: 7022264822072219625}
-  - component: {fileID: 6677373714316164567}
+  - component: {fileID: 6803133810565023410}
   m_Layer: 0
   m_Name: BattleStation
   m_TagString: Untagged
@@ -161,7 +161,7 @@ MonoBehaviour:
   missileObject: {fileID: 1752680372872773606, guid: 466cb071af025f9419cde46051079786, type: 3}
   reloadPeriod: 50000
   weaponSpawnPosition: {fileID: 5178943539881977436}
---- !u!114 &6677373714316164567
+--- !u!114 &6803133810565023410
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -185,4 +185,7 @@ MonoBehaviour:
   sideFire: {fileID: 0}
   infernoRound: {fileID: 0}
   macCannonRound: {fileID: 0}
+  playerEnergy: {fileID: 0}
+  shieldEnergyCostPerKeyPress: 0
+  ShieldRegenPerKeypress: 0
   deathExplosion: {fileID: 0}

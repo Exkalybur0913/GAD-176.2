@@ -20,7 +20,7 @@ public class HealthScript : MonoBehaviour, IKillable
     [SerializeField] GameObject infernoRound;
     [SerializeField] GameObject macCannonRound;
     bool debugEnabled;
-    [SerializeField] Energy playerEnergy;
+    [SerializeField] PlayerEnergy playerEnergy;
 
 
     [SerializeField] private int shieldEnergyCostPerKeyPress;
@@ -41,7 +41,7 @@ public class HealthScript : MonoBehaviour, IKillable
     {
         dead = false;
         InitialiseHealth();
-
+        playerEnergy = gameObject.GetComponent<PlayerEnergy>();
         debugEnabled = false;
 
 
@@ -186,10 +186,10 @@ public class HealthScript : MonoBehaviour, IKillable
 
     void ShieldRecharge(int regenAmount, int energyCost)
     {
-        if (playerEnergy.energy >= energyCost)
+        if (playerEnergy.currentEnergy >= energyCost)
         {
             shields += regenAmount;
-            playerEnergy.energy -= energyCost;
+            playerEnergy.currentEnergy -= energyCost;
         }
         else
         {
