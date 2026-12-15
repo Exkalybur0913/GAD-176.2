@@ -202,9 +202,17 @@ public class HealthScript : MonoBehaviour, IKillable
 
     void InputHandler()
     {
-        if (Keyboard.current.qKey.isPressed)
+        if (Keyboard.current.qKey.wasPressedThisFrame)
         {
-            ShieldRecharge(ShieldRegenPerKeypress, shieldEnergyCostPerKeyPress);
+            if(gameObject.tag == "Player" && shields < maxShields)
+            {
+                ShieldRecharge(ShieldRegenPerKeypress, shieldEnergyCostPerKeyPress);
+            }
+
+            else
+            {
+                return;
+            }
         }
 
         if (Keyboard.current.insertKey.isPressed)
