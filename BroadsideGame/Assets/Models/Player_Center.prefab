@@ -746,6 +746,7 @@ GameObject:
   - component: {fileID: 2288053119681032029}
   - component: {fileID: 5395859038637049976}
   - component: {fileID: 8245650179699733351}
+  - component: {fileID: 4437996566072944427}
   m_Layer: 0
   m_Name: Player_Center
   m_TagString: Player
@@ -885,8 +886,8 @@ Rigidbody:
   m_GameObject: {fileID: 8062802449663621662}
   serializedVersion: 5
   m_Mass: 1000
-  m_LinearDamping: 0
-  m_AngularDamping: 0.05
+  m_LinearDamping: 1
+  m_AngularDamping: 1
   m_CenterOfMass: {x: 0, y: 0, z: 0}
   m_InertiaTensor: {x: 1, y: 1, z: 1}
   m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
@@ -915,6 +916,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3b55cebe57ea3b4c9243bb5cfd731dd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HealthScript
+  healthUI: {fileID: 0}
+  shieldUI: {fileID: 0}
   integrity: 0
   shields: 0
   shieldRechargeRate: 10
@@ -961,6 +964,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 23e8c07e4f9b06b41a24e2c371ee549e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerEnergy
+  playerEnergy: {fileID: 0}
   currentEnergy: 0
 --- !u!114 &8245650179699733351
 MonoBehaviour:
@@ -974,6 +978,26 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c37db6971406bcf40a96860911cbd9b6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerStamina
+  playerStamina: {fileID: 0}
+  currentStamina: 0
+--- !u!114 &4437996566072944427
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8062802449663621662}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7b380cc655b108247a2a58fb44b8a0ac, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
+  acceleration: 1
+  maxSpeed: 10
+  turnSpeed: 0.5
+  movementDamping: 1000
+  rotationDamping: 30
+  playerStamina: {fileID: 8245650179699733351}
 --- !u!1 &8632199728957631810
 GameObject:
   m_ObjectHideFlags: 0

@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class PlayerMovement : MonoBehaviour
 {
@@ -12,6 +13,8 @@ public class PlayerMovement : MonoBehaviour
 
     private Rigidbody rb;
 
+    [SerializeField] PlayerStamina playerStamina;
+
     void Awake()
     {
         rb = GetComponent<Rigidbody>();
@@ -21,12 +24,12 @@ public class PlayerMovement : MonoBehaviour
     {
         Vector3 moveDirection = Vector3.zero;
 
-        if (Input.GetKey(KeyCode.W))
+        if (Keyboard.current.wKey.isPressed)
         {
             moveDirection += transform.up;
         }
 
-        if (Input.GetKey(KeyCode.S))
+        if (Keyboard.current.sKey.isPressed)
         {
             moveDirection -= transform.up;
         }
@@ -43,14 +46,28 @@ public class PlayerMovement : MonoBehaviour
             }
         }
 
-        if (Input.GetKey(KeyCode.A))
+        if (Keyboard.current.aKey.isPressed)
         {
             rb.AddTorque(Vector3.up * -turnSpeed, ForceMode.Acceleration);
         }
 
-        if (Input.GetKey(KeyCode.D))
+        if (Keyboard.current.dKey.isPressed)
         {
             rb.AddTorque(Vector3.up * turnSpeed, ForceMode.Acceleration);
+        }
+
+        if (Keyboard.current.shiftKey.isPressed)
+        {
+            if (playerStamina.currentStamina <= 0)
+            {
+                acceleration = 10f;
+                playerStamina.UseStamina(1f);
+            }
+
+            else
+            {
+                acceleration = 1f;
+            }
         }
     }
 

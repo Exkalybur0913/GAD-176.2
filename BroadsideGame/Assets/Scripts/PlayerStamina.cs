@@ -7,7 +7,7 @@ public class PlayerStamina : MonoBehaviour
     public Slider playerStamina; //FOR STAMINA UI OF THE PLAYER
 
     private int maxStamina = 100;
-    [SerializeField] private int currentStamina;
+    [SerializeField] public float currentStamina;
     private float regenerateStamina = 1f;
     private float regenerationTimer;
 
@@ -22,12 +22,11 @@ public class PlayerStamina : MonoBehaviour
     {
         currentStamina = maxStamina;
         playerStamina.maxValue = maxStamina;
-        playerStamina.value = maxStamina;
 
         RegenStamina();
     }
 
-    public void UseStamina(int amount)
+    public void UseStamina(float amount)
     {
         if (currentStamina - amount >= 0)
         {
@@ -65,6 +64,6 @@ public class PlayerStamina : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+        playerStamina.value = currentStamina;
     }
 }

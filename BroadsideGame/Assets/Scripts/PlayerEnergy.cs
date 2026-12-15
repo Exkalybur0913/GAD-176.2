@@ -18,7 +18,6 @@ public class PlayerEnergy : MonoBehaviour
     {
         currentEnergy = maxEnergy;
         playerEnergy.maxValue = maxEnergy;
-        playerEnergy.value = maxEnergy;
     }
 
     public void UseEnergy(int amount)
@@ -37,6 +36,6 @@ public class PlayerEnergy : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+        playerEnergy.value = currentEnergy;
     }
 }

@@ -3,9 +3,14 @@ using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Rendering.Universal.Internal;
+using UnityEngine.UI;
+
 
 public class HealthScript : MonoBehaviour, IKillable
 {
+    public Slider healthUI;
+    public Slider shieldUI;
+
     bool dead;
     public float integrity;
     public float shields;
@@ -49,6 +54,9 @@ public class HealthScript : MonoBehaviour, IKillable
         {
             Debug.Log("Sum missing bro");
         }
+
+        healthUI.maxValue = maxIntegrity;
+        shieldUI.maxValue = maxShields;
     }
 
     protected virtual void InitialiseHealth()
@@ -228,5 +236,8 @@ public class HealthScript : MonoBehaviour, IKillable
             shields = 0;
         }
         Debug.Log($"Health: {integrity}, Shields: {shields}");
+
+        healthUI.value = integrity;
+        shieldUI.value = shields;
     }
 }
