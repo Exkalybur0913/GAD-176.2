@@ -9,17 +9,17 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 138ae52930ca2b145a8facb40721dae2, type: 3}
-  m_Name: NapalmRounds
+  m_Script: {fileID: 11500000, guid: f397dea34c7250047ad68aaf1bef0529, type: 3}
+  m_Name: Missile
   m_EditorClassIdentifier: Assembly-CSharp::WeaponsSystem
-  weaponName: 
+  weaponName: Missile Ting
   weaponType: 0
   kineticCannonPrefab: {fileID: 0}
   infernoCannonPrefab: {fileID: 0}
-  DoTDuration: 10
-  DoTValue: 15
-  roundSpeed: 7
+  DoTDuration: 0
+  DoTValue: 0
+  roundSpeed: 0
   spread: 0
-  roundCount: 1
-  pointDamage: 0
-  doTEnabled: 1
+  roundCount: 0
+  pointDamage: 30
+  doTEnabled: 0
