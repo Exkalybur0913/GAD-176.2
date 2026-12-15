@@ -1,0 +1,120 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &3413615005401282632
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 75bdb7e2ffe82f745a60856b28a24792, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -7.55698
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 75bdb7e2ffe82f745a60856b28a24792, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 75bdb7e2ffe82f745a60856b28a24792, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 7.645
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 75bdb7e2ffe82f745a60856b28a24792, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071067
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 75bdb7e2ffe82f745a60856b28a24792, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 75bdb7e2ffe82f745a60856b28a24792, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 75bdb7e2ffe82f745a60856b28a24792, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 75bdb7e2ffe82f745a60856b28a24792, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 75bdb7e2ffe82f745a60856b28a24792, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 75bdb7e2ffe82f745a60856b28a24792, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 75bdb7e2ffe82f745a60856b28a24792, type: 3}
+      propertyPath: m_Name
+      value: Broadside_Missile
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 75bdb7e2ffe82f745a60856b28a24792, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4332187173579217996}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 75bdb7e2ffe82f745a60856b28a24792, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 9098029073745891992}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 75bdb7e2ffe82f745a60856b28a24792, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7561853554214637012}
+  m_SourcePrefab: {fileID: 100100000, guid: 75bdb7e2ffe82f745a60856b28a24792, type: 3}
+--- !u!1 &2566753901570147609 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 75bdb7e2ffe82f745a60856b28a24792, type: 3}
+  m_PrefabInstance: {fileID: 3413615005401282632}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &4332187173579217996
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2566753901570147609}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 903d675456cdb1e4f98212a6998e882c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MissileScript
+--- !u!114 &9098029073745891992
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2566753901570147609}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51eaad040a196814a80a5cef4ad69118, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectileHit
+  WeaponSystem: {fileID: 11400000, guid: 8f0a3bd15385e6a43b8f4601e5932393, type: 2}
+  hitFX: {fileID: 0}
+--- !u!65 &7561853554214637012
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2566753901570147609}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 3.1438065, y: 2.7226162, z: 1.9156482}
+  m_Center: {x: 0, y: 0.42108756, z: 0.042175703}

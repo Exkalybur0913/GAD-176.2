@@ -609,13 +609,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7240497478508166670}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0.7071068, y: 0, z: 0, w: 0.7071068}
   m_LocalPosition: {x: 0, y: 0.572, z: -0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 519455633846452306}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: -90, y: 0, z: 0}
 --- !u!1 &7802947952682295090
 GameObject:
   m_ObjectHideFlags: 0
@@ -949,7 +949,7 @@ MonoBehaviour:
   reloadTimer: 0
   reloadPeriod: 5
   firingPort: {fileID: 5332683095349761385}
-  macCannonRound: {fileID: 578097734517017929, guid: ef98525679ea72f42b755164ec4be62a, type: 3}
+  macCannonRound: {fileID: 7509210503996204619, guid: c981a1a9898a92b4ab8f8c041579ed06, type: 3}
   playerEnergy: {fileID: 0}
   energyConsumptionPershot: 0
 --- !u!114 &5395859038637049976
