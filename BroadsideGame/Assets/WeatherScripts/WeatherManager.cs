@@ -202,7 +202,7 @@ public class WeatherManager : MonoBehaviour, WeatherEvents
     //remove below debug logs to get rid of per frame calling
     private void PlayWindLeft()
     {
-        moveableObject = GameObject.Find("Moveable");
+        moveableObject = GameObject.Find("Player");
         Rigidbody rb = moveableObject.GetComponent<Rigidbody>();
         //important lines, references moveableObject through name and then finds it's rigidbody
 
@@ -218,7 +218,7 @@ public class WeatherManager : MonoBehaviour, WeatherEvents
 
     private void PlayWindRight()
     {
-        moveableObject = GameObject.Find("Moveable");
+        moveableObject = GameObject.Find("Player");
         Rigidbody rb = moveableObject.GetComponent<Rigidbody>();
         //important lines, references moveableObject through name and then finds it's rigidbody
 

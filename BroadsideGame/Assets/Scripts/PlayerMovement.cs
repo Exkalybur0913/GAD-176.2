@@ -15,6 +15,10 @@ public class PlayerMovement : MonoBehaviour
 
     [SerializeField] PlayerStamina playerStamina;
 
+    [SerializeField] private Rigidbody playerRb;
+
+    [SerializeField] private float windForce = 2f;
+
     void Awake()
     {
         rb = GetComponent<Rigidbody>();
@@ -70,6 +74,44 @@ public class PlayerMovement : MonoBehaviour
             }
         }
     }
+
+        
+
+        private void OnEnable()
+        {
+            if (WeatherManager.Instance != null)
+            {
+                WeatherManager.Instance.weatherChange.AddListener(HandleWeather);
+            }
+        }
+
+        private void OnDisable()
+        {
+            if (WeatherManager.Instance != null)
+            {
+                WeatherManager.Instance.weatherChange.RemoveListener(HandleWeather);
+            }
+        }
+
+        private void HandleWeather()
+        {
+            if (WeatherManager.Instance.getIsWindLeftPlaying())
+            {
+                ApplyWind(Vector3.back);
+            }
+            else if (WeatherManager.Instance.getIsWindRightPlaying())
+            {
+                ApplyWind(Vector3.forward);
+            }
+        }
+
+        private void ApplyWind(Vector3 direction)
+        {
+            if (playerRb == null)
+                return;
+
+            playerRb.AddForce(direction * windForce, ForceMode.Force);
+        }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()

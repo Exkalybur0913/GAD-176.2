@@ -36,7 +36,11 @@ public class HealthScript : MonoBehaviour, IKillable
     private float armorType;
     private float mediumArmor = 0.75f;
     [SerializeField] ParticleSystem deathExplosion;
+    [SerializeField] private HealthScript playerHealth;
+    [SerializeField] private float rainDamageDuration = 3f;
+    [SerializeField] private float rainDamageValue = 5f;
 
+    private bool wasRaining;
 
 
 
@@ -46,7 +50,6 @@ public class HealthScript : MonoBehaviour, IKillable
     {
         dead = false;
         InitialiseHealth();
-        playerEnergy = gameObject.GetComponent<PlayerEnergy>();
         debugEnabled = false;
 
 
@@ -55,8 +58,49 @@ public class HealthScript : MonoBehaviour, IKillable
             Debug.Log("Sum missing bro");
         }
 
-        healthUI.maxValue = maxIntegrity;
-        shieldUI.maxValue = maxShields;
+        if (gameObject.tag == "Player")
+        {
+            healthUI.maxValue = maxIntegrity;
+            shieldUI.maxValue = maxShields;
+            playerEnergy = gameObject.GetComponent<PlayerEnergy>();
+        }
+
+        else
+        {
+            return;
+        }
+    }
+
+    private void HandleWeather()
+    {
+        bool isRaining = WeatherManager.Instance.getIsRainPlaying();
+
+        // Only trigger when rain starts
+        if (isRaining && !wasRaining)
+        {
+            playerHealth.CalculateDamageOverTime(
+                rainDamageDuration,
+                rainDamageValue
+            );
+        }
+
+        wasRaining = isRaining;
+    }
+
+    private void OnEnable()
+    {
+        if (WeatherManager.Instance != null)
+        {
+            WeatherManager.Instance.weatherChange.AddListener(HandleWeather);
+        }
+    }
+
+    private void OnDisable()
+    {
+        if (WeatherManager.Instance != null)
+        {
+            WeatherManager.Instance.weatherChange.RemoveListener(HandleWeather);
+        }
     }
 
     protected virtual void InitialiseHealth()
@@ -187,8 +231,7 @@ public class HealthScript : MonoBehaviour, IKillable
         if (dead) return;
         dead = true;
         StopAllCoroutines();
-        Instantiate(deathExplosion, transform.position, Quaternion.identity);
-        Debug.Log($"U ARE DIE LMAO");
+        Debug.Log($"{gameObject.name} IS DIE LMAO");
         Destroy(gameObject);
     }
 
@@ -212,15 +255,7 @@ public class HealthScript : MonoBehaviour, IKillable
     {
         if (Keyboard.current.qKey.wasPressedThisFrame)
         {
-            if(gameObject.tag == "Player" && shields < maxShields)
-            {
-                ShieldRecharge(ShieldRegenPerKeypress, shieldEnergyCostPerKeyPress);
-            }
-
-            else
-            {
-                return;
-            }
+            ShieldRecharge(ShieldRegenPerKeypress, shieldEnergyCostPerKeyPress);
         }
 
         if (Keyboard.current.insertKey.isPressed)
@@ -230,14 +265,22 @@ public class HealthScript : MonoBehaviour, IKillable
     }
     void Update()
     {
-        InputHandler();
-        if (shields<= 0)
+
+        if (shields <= 0)
         {
             shields = 0;
+        }    
+        if (gameObject.tag == "Player")
+        {
+            Debug.Log($"Health: {integrity}, Shields: {shields}");
+            healthUI.value = integrity;
+            shieldUI.value = shields;
+            InputHandler();
         }
-        Debug.Log($"Health: {integrity}, Shields: {shields}");
 
-        healthUI.value = integrity;
-        shieldUI.value = shields;
+        else
+        {
+            return;
+        }
     }
 }
