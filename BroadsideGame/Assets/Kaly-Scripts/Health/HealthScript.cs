@@ -3,9 +3,14 @@ using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Rendering.Universal.Internal;
+using UnityEngine.UI;
+
 
 public class HealthScript : MonoBehaviour, IKillable
 {
+    public Slider healthUI;
+    public Slider shieldUI;
+
     bool dead;
     public float integrity;
     public float shields;
@@ -20,7 +25,7 @@ public class HealthScript : MonoBehaviour, IKillable
     [SerializeField] GameObject infernoRound;
     [SerializeField] GameObject macCannonRound;
     bool debugEnabled;
-    [SerializeField] Energy playerEnergy;
+    [SerializeField] PlayerEnergy playerEnergy;
 
 
     [SerializeField] private int shieldEnergyCostPerKeyPress;
@@ -31,7 +36,11 @@ public class HealthScript : MonoBehaviour, IKillable
     private float armorType;
     private float mediumArmor = 0.75f;
     [SerializeField] ParticleSystem deathExplosion;
+    [SerializeField] private HealthScript playerHealth;
+    [SerializeField] private float rainDamageDuration = 3f;
+    [SerializeField] private float rainDamageValue = 5f;
 
+    private bool wasRaining;
 
 
 
@@ -41,13 +50,56 @@ public class HealthScript : MonoBehaviour, IKillable
     {
         dead = false;
         InitialiseHealth();
-
         debugEnabled = false;
 
 
         if (playerEnergy == null)
         {
             Debug.Log("Sum missing bro");
+        }
+
+        if (gameObject.tag == "Player")
+        {
+            healthUI.maxValue = maxIntegrity;
+            shieldUI.maxValue = maxShields;
+            playerEnergy = gameObject.GetComponent<PlayerEnergy>();
+        }
+
+        else
+        {
+            return;
+        }
+    }
+
+    private void HandleWeather()
+    {
+        bool isRaining = WeatherManager.Instance.getIsRainPlaying();
+
+        // Only trigger when rain starts
+        if (isRaining && !wasRaining)
+        {
+            playerHealth.CalculateDamageOverTime(
+                rainDamageDuration,
+                rainDamageValue
+            );
+        }
+
+        wasRaining = isRaining;
+    }
+
+    private void OnEnable()
+    {
+        if (WeatherManager.Instance != null)
+        {
+            WeatherManager.Instance.weatherChange.AddListener(HandleWeather);
+        }
+    }
+
+    private void OnDisable()
+    {
+        if (WeatherManager.Instance != null)
+        {
+            WeatherManager.Instance.weatherChange.RemoveListener(HandleWeather);
         }
     }
 
@@ -179,17 +231,16 @@ public class HealthScript : MonoBehaviour, IKillable
         if (dead) return;
         dead = true;
         StopAllCoroutines();
-        Instantiate(deathExplosion, transform.position, Quaternion.identity);
-        Debug.Log($"U ARE DIE LMAO");
+        Debug.Log($"{gameObject.name} IS DIE LMAO");
         Destroy(gameObject);
     }
 
     void ShieldRecharge(int regenAmount, int energyCost)
     {
-        if (playerEnergy.energy >= energyCost)
+        if (playerEnergy.currentEnergy >= energyCost)
         {
             shields += regenAmount;
-            playerEnergy.energy -= energyCost;
+            playerEnergy.currentEnergy -= energyCost;
         }
         else
         {
@@ -202,7 +253,7 @@ public class HealthScript : MonoBehaviour, IKillable
 
     void InputHandler()
     {
-        if (Keyboard.current.qKey.isPressed)
+        if (Keyboard.current.qKey.wasPressedThisFrame)
         {
             ShieldRecharge(ShieldRegenPerKeypress, shieldEnergyCostPerKeyPress);
         }
@@ -214,11 +265,22 @@ public class HealthScript : MonoBehaviour, IKillable
     }
     void Update()
     {
-        InputHandler();
-        if (shields<= 0)
+
+        if (shields <= 0)
         {
             shields = 0;
+        }    
+        if (gameObject.tag == "Player")
+        {
+            Debug.Log($"Health: {integrity}, Shields: {shields}");
+            healthUI.value = integrity;
+            shieldUI.value = shields;
+            InputHandler();
         }
-        Debug.Log($"Health: {integrity}, Shields: {shields}");
+
+        else
+        {
+            return;
+        }
     }
 }

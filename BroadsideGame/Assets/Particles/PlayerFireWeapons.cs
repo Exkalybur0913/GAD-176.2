@@ -18,7 +18,7 @@ public class PlayerFireWeapons : MonoBehaviour
 
     void Start()
     {
-        energyConsumptionPershot = 10;
+        energyConsumptionPershot = 1;
         playerEnergy = gameObject.GetComponent<PlayerEnergy>();
         canFire = false;
         reloadTimer = 0f;

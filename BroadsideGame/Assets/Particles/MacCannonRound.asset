@@ -21,5 +21,5 @@ MonoBehaviour:
   roundSpeed: 0
   spread: 0
   roundCount: 0
-  pointDamage: 0
+  pointDamage: 150
   doTEnabled: 0
